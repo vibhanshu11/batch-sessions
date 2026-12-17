@@ -1,0 +1,21 @@
+name: session
+on:
+  workflow_dispatch:
+    inputs:
+      sid:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  session:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          RUNNER_KEY: ${{ secrets.RUNNER_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          SID: ${{ inputs.sid }}
+        run: bash loop.sh

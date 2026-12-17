@@ -1,0 +1,28 @@
+name: batch
+run-name: ${{ inputs.sid }}
+on:
+  workflow_dispatch:
+    inputs:
+      sid:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  batch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          RUNNER_KEY: ${{ secrets.RUNNER_KEY }}
+          SID: ${{ inputs.sid }}
+        run: bash batch.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out
+          path: out.tar.gz.enc
+          retention-days: 3
+          if-no-files-found: ignore

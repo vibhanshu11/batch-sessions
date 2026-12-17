@@ -1,4 +1,5 @@
 name: session
+run-name: ${{ inputs.sid }}
 on:
   workflow_dispatch:
     inputs:
